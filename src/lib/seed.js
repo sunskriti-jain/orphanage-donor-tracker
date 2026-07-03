@@ -119,7 +119,7 @@ export function buildSeedUpdates() {
     {
       category: 'health',
       title: 'Routine check-ups completed',
-      body: 'Nurse Amina finished routine health check-ups for all 24 children this week. Everyone is healthy and growing well. Two children received follow-up vitamins for mild anemia.',
+      body: 'Nurse Amina finished routine health check-ups for all 55 children this week. Everyone is healthy and growing well. Two children received follow-up vitamins for mild anemia.',
       author: 'Nurse Amina',
       daysAgo: 3,
     },

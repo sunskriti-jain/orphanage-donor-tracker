@@ -87,13 +87,13 @@ export default function DonorForm({ initial, onSubmit, onCancel }) {
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 rounded-xl border border-terracotta-200 py-2.5 font-semibold text-terracotta-600 transition hover:bg-terracotta-50"
+          className="flex-1 rounded-lg border border-sand-300 py-2.5 font-semibold text-brown-700 transition hover:bg-sand-100"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="flex-1 rounded-xl bg-terracotta-500 py-2.5 font-semibold text-white shadow-sm shadow-terracotta-500/30 transition hover:bg-terracotta-600"
+          className="flex-1 rounded-lg bg-brown-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brown-700"
         >
           {initial ? 'Save changes' : 'Add donor'}
         </button>

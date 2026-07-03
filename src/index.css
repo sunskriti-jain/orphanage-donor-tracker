@@ -1,47 +1,43 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Nunito', system-ui, sans-serif;
-  --font-display: 'Quicksand', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
 
-  --color-cream-50: #fffdf8;
-  --color-cream-100: #fdf6ea;
-  --color-cream-200: #faecd2;
+  /* Neutral warm backgrounds */
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f3ede2;
+  --color-sand-200: #e7dbc7;
+  --color-sand-300: #d5c3a4;
+  --color-sand-400: #b8a17d;
 
-  --color-terracotta-50: #fdf3ee;
-  --color-terracotta-100: #fbe3d6;
-  --color-terracotta-200: #f5c4a6;
-  --color-terracotta-300: #eea274;
-  --color-terracotta-400: #e6824a;
-  --color-terracotta-500: #dc6a2f;
-  --color-terracotta-600: #c15422;
-  --color-terracotta-700: #9c421c;
-  --color-terracotta-800: #7c351a;
-  --color-terracotta-900: #652c18;
+  /* Primary accent: coffee brown */
+  --color-brown-50: #f5efe6;
+  --color-brown-100: #e8dac6;
+  --color-brown-200: #d2be9c;
+  --color-brown-300: #b99c71;
+  --color-brown-400: #9c7a4e;
+  --color-brown-500: #7c5c3b;
+  --color-brown-600: #64492f;
+  --color-brown-700: #4e3924;
+  --color-brown-800: #3b2b1c;
+  --color-brown-900: #2a1e13;
 
-  --color-leaf-50: #f2f8ee;
-  --color-leaf-100: #e1f0d6;
-  --color-leaf-200: #c3e1af;
-  --color-leaf-300: #9ecb80;
-  --color-leaf-400: #79b25a;
-  --color-leaf-500: #5c9740;
-  --color-leaf-600: #487a31;
-  --color-leaf-700: #3a622a;
+  /* Muted category accents */
+  --color-olive-50: #f6f3e7;
+  --color-olive-100: #eae2c4;
+  --color-olive-500: #8a7a3d;
+  --color-olive-700: #5f5329;
 
-  --color-sky-soft-50: #eff8fb;
-  --color-sky-soft-100: #dbeef4;
-  --color-sky-soft-200: #b7dee9;
-  --color-sky-soft-300: #8ac9db;
-  --color-sky-soft-400: #5cadc4;
-  --color-sky-soft-500: #3f92aa;
-  --color-sky-soft-600: #33758a;
+  --color-moss-50: #f1f4ec;
+  --color-moss-100: #dfe6d1;
+  --color-moss-500: #5c6b45;
+  --color-moss-700: #3f4a2f;
 
-  --color-honey-50: #fdf8ea;
-  --color-honey-100: #faedc4;
-  --color-honey-200: #f5da8b;
-  --color-honey-300: #eec156;
-  --color-honey-400: #e2a730;
-  --color-honey-500: #c98a22;
+  --color-clay-50: #f7efe9;
+  --color-clay-100: #ecdccf;
+  --color-clay-500: #9c5a3c;
+  --color-clay-700: #6e3f29;
 }
 
 html {
@@ -50,8 +46,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-cream-50);
-  color: #3f342c;
+  background: var(--color-sand-50);
+  color: #332619;
   font-family: var(--font-sans);
 }
 

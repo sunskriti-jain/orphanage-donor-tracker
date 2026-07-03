@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import Modal from './Modal';
 import UpdateForm from './UpdateForm';
 import { CATEGORIES, CATEGORY_ORDER } from '../lib/categories';
@@ -16,43 +17,44 @@ export default function UpdatesPage({ updates, addUpdate, updateUpdate, deleteUp
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-28 pt-6 sm:pb-10">
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto max-w-3xl px-4 pb-28 pt-8 sm:pb-12">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-terracotta-800">Updates</h1>
+          <h1 className="font-display text-2xl font-semibold text-brown-900">Updates</h1>
           <p className="text-sm text-stone-500">Daily & weekly notes about the children</p>
         </div>
         <button
           onClick={() => setModal('new')}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-terracotta-500 px-5 py-2.5 font-semibold text-white shadow-sm shadow-terracotta-500/30 transition hover:bg-terracotta-600"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brown-600 px-4 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brown-700"
         >
-          <span className="text-lg leading-none">+</span> Log update
+          <Plus className="h-4 w-4" strokeWidth={2.5} /> Log update
         </button>
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setFilter('all')}
           className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
             filter === 'all'
-              ? 'border-terracotta-400 bg-terracotta-500 text-white'
-              : 'border-stone-200 text-stone-500 hover:bg-stone-50'
+              ? 'border-brown-600 bg-brown-600 text-white'
+              : 'border-sand-300 text-stone-500 hover:bg-sand-100'
           }`}
         >
           All
         </button>
         {CATEGORY_ORDER.map((key) => {
           const cat = CATEGORIES[key];
+          const Icon = cat.icon;
           const active = filter === key;
           return (
             <button
               key={key}
               onClick={() => setFilter(key)}
               className={`flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
-                active ? `${cat.bg} ${cat.border} ${cat.text}` : 'border-stone-200 text-stone-500 hover:bg-stone-50'
+                active ? `${cat.chipBg} ${cat.border} ${cat.text}` : 'border-sand-300 text-stone-500 hover:bg-sand-100'
               }`}
             >
-              <span>{cat.emoji}</span>
+              <Icon className="h-3.5 w-3.5" strokeWidth={2} />
               {cat.label}
             </button>
           );
@@ -61,39 +63,40 @@ export default function UpdatesPage({ updates, addUpdate, updateUpdate, deleteUp
 
       <div className="space-y-3">
         {filtered.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-terracotta-200 bg-white/50 p-8 text-center text-stone-400">
+          <div className="rounded-xl border border-dashed border-sand-300 bg-white/50 p-8 text-center text-stone-400">
             No updates in this category yet.
           </div>
         )}
         {filtered.map((update) => {
           const cat = CATEGORIES[update.category];
+          const Icon = cat.icon;
           return (
-            <div key={update.id} className="rounded-2xl border border-terracotta-100 bg-white p-4 shadow-sm">
+            <div key={update.id} className="rounded-xl border border-sand-200 bg-white p-4 shadow-sm">
               <div className="mb-2 flex items-start justify-between gap-3">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full ${cat.bg} ${cat.text} px-3 py-1 text-xs font-bold uppercase tracking-wide`}
+                  className={`inline-flex items-center gap-1.5 rounded-full ${cat.chipBg} ${cat.text} px-3 py-1 text-xs font-bold uppercase tracking-wide`}
                 >
-                  {cat.emoji} {cat.label}
+                  <Icon className="h-3 w-3" strokeWidth={2.5} /> {cat.label}
                 </span>
                 <div className="flex shrink-0 items-center gap-1">
                   <span className="text-xs text-stone-400">{relativeTime(update.date)}</span>
                   <button
                     onClick={() => setModal(update)}
-                    className="rounded-full p-1.5 text-stone-400 transition hover:bg-terracotta-100 hover:text-terracotta-600"
+                    className="rounded-full p-1.5 text-stone-400 transition hover:bg-brown-100 hover:text-brown-700"
                     aria-label="Edit update"
                   >
-                    ✎
+                    <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => handleDelete(update)}
                     className="rounded-full p-1.5 text-stone-400 transition hover:bg-red-50 hover:text-red-500"
                     aria-label="Delete update"
                   >
-                    🗑
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
-              <h3 className="mb-1 font-display text-lg font-bold text-stone-800">{update.title}</h3>
+              <h3 className="mb-1 font-display text-lg font-semibold text-stone-800">{update.title}</h3>
               <p className="text-[15px] leading-relaxed text-stone-600">{update.body}</p>
               <p className="mt-3 text-xs font-semibold text-stone-400">
                 — {update.author || 'Staff'}, {formatDate(update.date)}

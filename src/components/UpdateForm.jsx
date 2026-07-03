@@ -24,6 +24,7 @@ export default function UpdateForm({ initial, onSubmit, onCancel }) {
         <div className="flex flex-wrap gap-2">
           {CATEGORY_ORDER.map((key) => {
             const cat = CATEGORIES[key];
+            const Icon = cat.icon;
             const active = form.category === key;
             return (
               <button
@@ -32,11 +33,11 @@ export default function UpdateForm({ initial, onSubmit, onCancel }) {
                 onClick={() => set('category', key)}
                 className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition ${
                   active
-                    ? `${cat.bg} ${cat.border} ${cat.text}`
-                    : 'border-stone-200 text-stone-500 hover:bg-stone-50'
+                    ? `${cat.chipBg} ${cat.border} ${cat.text}`
+                    : 'border-sand-300 text-stone-500 hover:bg-sand-100'
                 }`}
               >
-                <span>{cat.emoji}</span>
+                <Icon className="h-3.5 w-3.5" strokeWidth={2} />
                 {cat.label}
               </button>
             );
@@ -85,13 +86,13 @@ export default function UpdateForm({ initial, onSubmit, onCancel }) {
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 rounded-xl border border-terracotta-200 py-2.5 font-semibold text-terracotta-600 transition hover:bg-terracotta-50"
+          className="flex-1 rounded-lg border border-sand-300 py-2.5 font-semibold text-brown-700 transition hover:bg-sand-100"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="flex-1 rounded-xl bg-terracotta-500 py-2.5 font-semibold text-white shadow-sm shadow-terracotta-500/30 transition hover:bg-terracotta-600"
+          className="flex-1 rounded-lg bg-brown-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-brown-700"
         >
           {initial ? 'Save changes' : 'Post update'}
         </button>
